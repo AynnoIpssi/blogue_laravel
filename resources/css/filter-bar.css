@@ -1,0 +1,73 @@
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — Filter Bar
+ * ══════════════════════════════════════════════
+ */
+
+.filter-part{
+    width: 100%;
+}
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    margin: 0 auto 1.5rem;
+    height: 2.4rem;
+    background: rgba(17, 13, 26, 0.7);
+    border: 1px solid rgba(154, 143, 133, 0.12);
+    border-radius: 9999px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    overflow: hidden;
+}
+
+.filter-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    border: none;
+    background: transparent;
+    transition: all 0.3s ease;
+    color: var(--jjk-text-dim);
+    text-decoration: none;
+}
+
+.filter-bar a svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke-width: 1.5;
+    transition: all 0.3s ease;
+}
+
+.filter-bar a:hover {
+    color: var(--jjk-text);
+    background: rgba(154, 143, 133, 0.1);
+}
+
+.filter-bar a:hover svg {
+    transform: scale(1.15);
+}
+
+/* ── Active state ── */
+.filter-bar a.active {
+    color: var(--jjk-text);
+    background: rgba(154, 143, 133, 0.12);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .filter-bar {
+        margin: 0 0.75rem 1.25rem;
+        height: 2.2rem;
+    }
+
+    .filter-bar a svg {
+        width: 1rem;
+        height: 1rem;
+    }
+}

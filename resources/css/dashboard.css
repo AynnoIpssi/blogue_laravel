@@ -1,0 +1,208 @@
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — Dashboard
+ * ══════════════════════════════════════════════
+ */
+
+/* ── Dashboard Layout ── */
+.dashbaord-container {
+    display: flex;
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+    min-height: calc(100vh - 4.5rem);
+}
+
+/* ── Sidebar ── */
+.dashboard-sidebar {
+    flex-shrink: 0;
+    width: 260px;
+    margin-top: 3.2rem;
+}
+
+.sidebar-dashboard {
+    position: sticky;
+    top: 5.5rem;
+}
+
+.sidebar {
+    background: rgba(17, 13, 26, 0.7);
+    border: 1px solid rgba(154, 143, 133, 0.12);
+    border-radius: 0.85rem;
+    padding: 1.5rem 1.25rem;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: border-color 0.4s ease;
+}
+
+.sidebar:hover {
+    border-color: rgba(154, 143, 133, 0.25);
+}
+
+/* ── Sidebar Header ── */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(154, 143, 133, 0.1);
+}
+
+.sidebar-header img {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.sidebar-header .name {
+    font-family: var(--font-post-body);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--jjk-text);
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+/* ── Sidebar Links ── */
+.sidebar-link ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.sidebar-link li a {
+    display: block;
+    font-family: var(--font-post-body);
+    font-size: 0.84rem;
+    font-weight: 400;
+    color: var(--jjk-text-dim);
+    text-decoration: none;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    letter-spacing: 0.02em;
+}
+
+.sidebar-link li a:hover {
+    color: var(--jjk-text);
+    background: rgba(154, 143, 133, 0.06);
+    padding-left: 1rem;
+}
+
+.sidebar-link li a.active {
+    color: var(--jjk-text);
+    background: rgba(154, 143, 133, 0.08);
+}
+
+/* ── Posts Section ── */
+.dashboard-post {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.dashboard-post-title {
+    font-family: var(--font-post-title);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--jjk-text);
+    margin: 0;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* ── Post Card + Actions ── */
+.post-dashboard {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.post-dashboard > .post-container {
+    flex-basis: 100%;
+}
+
+.post-dashboard > a {
+    order: 1;
+}
+
+.post-dashboard > form {
+    order: 2;
+    margin-left: auto;
+}
+
+.post-dashboard > form button,
+.post-dashboard > a {
+    font-family: var(--font-post-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 9999px;
+    padding: 0.4rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.post-dashboard > form button {
+    color: var(--jjk-sukuna);
+    background: transparent;
+    border: 1px solid rgba(230, 57, 70, 0.25);
+}
+
+.post-dashboard > form button:hover {
+    color: var(--jjk-text);
+    border-color: var(--jjk-sukuna);
+    background: rgba(230, 57, 70, 0.1);
+    box-shadow: 0 0 18px rgba(230, 57, 70, 0.15);
+}
+
+.post-dashboard > a {
+    color: var(--jjk-text-dim);
+    border: 1px solid rgba(154, 143, 133, 0.2);
+}
+
+.post-dashboard > a:hover {
+    color: var(--jjk-text);
+    border-color: var(--jjk-text-dim);
+    background: rgba(154, 143, 133, 0.08);
+    box-shadow: 0 0 14px rgba(232, 223, 213, 0.08);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .dashbaord-container {
+        flex-direction: column;
+        padding: 1.25rem 0.75rem;
+        gap: 1.25rem;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .sidebar-dashboard { position: static; }
+    .sidebar { padding: 1.25rem 1rem; }
+
+    .sidebar-header {
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .dashboard-post-title { font-size: 1.2rem; }
+}

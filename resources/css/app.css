@@ -1,0 +1,110 @@
+@import './nav.css';
+@import './post-action.css';
+@import './feed.css';
+@import './profile.css';
+@import './create-post.css';
+@import './post-card.css';
+@import './dashboard.css';
+@import './post-edit.css';
+@import './userView.css';
+@import './dropdown.Css';
+@import './filter-bar.css';
+@import './user-gestion.css';
+@import './register.css';
+@import './tag.css';
+@import './chat.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — App Layout
+ * ══════════════════════════════════════════════
+ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    color: var(--jjk-text);
+    background: var(--jjk-void);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+    position: relative;
+}
+
+.app-wrapper::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 600px 300px at 15% 50%, var(--jjk-blood-glow), transparent),
+        radial-gradient(ellipse 500px 350px at 85% 40%, var(--jjk-accent-glow), transparent),
+        radial-gradient(ellipse 400px 200px at 50% 80%, rgba(107, 24, 57, 0.25), transparent),
+        linear-gradient(180deg, var(--jjk-void), var(--jjk-abyss));
+    z-index: -2;
+    animation: cursedPulse 6s ease-in-out infinite;
+}
+
+.app-wrapper::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(60px) saturate(1.3);
+    -webkit-backdrop-filter: blur(60px) saturate(1.3);
+    z-index: -1;
+}
+
+@keyframes cursedPulse {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 0.7; }
+}
+
+.page-header {
+    border-bottom: 1px solid rgba(154, 143, 133, 0.08);
+    background: rgba(17, 13, 26, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.page-header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+}
+
+.page-header-inner h2,
+.page-header-inner h1 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--jjk-text);
+}
+
+.page-content { width: 100%; }
+
+a {
+    color: var(--jjk-text-dim);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover { color: var(--jjk-text); }
+
+@media (max-width: 768px) {
+    .page-header-inner { padding: 1rem; }
+}

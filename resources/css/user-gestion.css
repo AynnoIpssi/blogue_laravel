@@ -1,0 +1,255 @@
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — Admin User Management
+ * ══════════════════════════════════════════════
+ */
+
+/* ── Search Bar ── */
+.admin-search {
+    max-width: 600px;
+    margin: 2rem auto 1.5rem;
+    padding: 0 1rem;
+}
+
+.admin-search .nav-search {
+    flex: none;
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+}
+
+/* ── User Grid : 3 colonnes ── */
+.admin-user-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* ── User Card ── */
+.admin-user-card {
+    background: rgba(17, 13, 26, 0.7);
+    border: 1px solid rgba(154, 143, 133, 0.12);
+    border-radius: 0.85rem;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.admin-user-card:hover {
+    border-color: rgba(154, 143, 133, 0.25);
+    box-shadow:
+        0 0 20px rgba(232, 223, 213, 0.12),
+        0 0 40px rgba(154, 143, 133, 0.06);
+}
+
+/* ── Mini Card ── */
+.user-card-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0.9rem;
+}
+
+.user-card-pp {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.user-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-card-name {
+    font-family: var(--font-post-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--jjk-text);
+    margin: 0;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-card-desc {
+    font-family: var(--font-post-body);
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: var(--jjk-text-dim);
+    margin: 0.1rem 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ── Toggle Button ── */
+.user-card-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 1px solid rgba(154, 143, 133, 0.15);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    padding: 0;
+}
+
+.user-card-toggle svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    color: var(--jjk-text-dim);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.user-card-toggle:hover {
+    border-color: var(--jjk-text-dim);
+    background: rgba(154, 143, 133, 0.06);
+}
+
+.user-card-toggle:hover svg {
+    color: var(--jjk-text);
+}
+
+.user-card-toggle svg.rotated {
+    transform: rotate(180deg);
+}
+
+/* ── Expanded Section ── */
+.user-card-expanded {
+    border-top: 1px solid rgba(154, 143, 133, 0.08);
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+/* ── Details List ── */
+.user-card-details {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.user-card-details li {
+    font-family: var(--font-post-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--jjk-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.user-card-details li span {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jjk-text-dim);
+    min-width: 4rem;
+}
+
+/* ── Actions ── */
+.user-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ── Role Select ── */
+.user-card-actions select {
+    height: 1.8rem;
+    padding: 0 0.6rem;
+    font-family: var(--font-post-body);
+    font-size: 0.7rem;
+    color: var(--jjk-text);
+    background-color: rgba(10, 7, 16, 0.6);
+    border: 1px solid rgba(154, 143, 133, 0.2);
+    border-radius: 9999px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.user-card-actions select:focus {
+    border-color: var(--jjk-text-dim);
+    background-color: rgba(10, 7, 16, 0.8);
+}
+
+.user-card-actions select option {
+    font-family: var(--font-post-body);
+    color: var(--jjk-text);
+    background: var(--jjk-abyss);
+}
+
+/* ── Delete Button ── */
+.user-card-delete {
+    height: 1.8rem;
+    font-family: var(--font-post-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--jjk-sukuna);
+    background: transparent;
+    border: 1px solid rgba(230, 57, 70, 0.25);
+    border-radius: 9999px;
+    padding: 0 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: auto;
+}
+
+.user-card-delete:hover {
+    color: var(--jjk-text);
+    border-color: var(--jjk-sukuna);
+    background: rgba(230, 57, 70, 0.1);
+    box-shadow: 0 0 14px rgba(230, 57, 70, 0.15);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .admin-user-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-search {
+        margin: 1.25rem 0.75rem 1rem;
+        padding: 0;
+    }
+
+    .admin-user-grid {
+        grid-template-columns: 1fr;
+        padding: 0 0.75rem 1.25rem;
+    }
+
+    .user-card-actions {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .user-card-delete {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+}

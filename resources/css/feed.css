@@ -1,0 +1,100 @@
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — Feed Layout
+ * ══════════════════════════════════════════════
+ */
+
+.post-channel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.5rem 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ── Admin Feed ── */
+.admin-feed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.5rem 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.admin-post {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-post > .post-container {
+    flex-basis: 100%;
+}
+
+.admin-post > a {
+    order: 1;
+}
+
+.admin-post > form {
+    order: 2;
+    margin-left: auto;
+}
+
+.admin-post > form button,
+.admin-post > a {
+    font-family: var(--font-post-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 9999px;
+    padding: 0.4rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.admin-post > form button {
+    color: var(--jjk-sukuna);
+    background: transparent;
+    border: 1px solid rgba(230, 57, 70, 0.25);
+}
+
+.admin-post > form button:hover {
+    color: var(--jjk-text);
+    border-color: var(--jjk-sukuna);
+    background: rgba(230, 57, 70, 0.1);
+    box-shadow: 0 0 18px rgba(230, 57, 70, 0.15);
+}
+
+.admin-post > a {
+    color: var(--jjk-text-dim);
+    border: 1px solid rgba(154, 143, 133, 0.2);
+}
+
+.admin-post > a:hover {
+    color: var(--jjk-text);
+    border-color: var(--jjk-text-dim);
+    background: rgba(154, 143, 133, 0.08);
+    box-shadow: 0 0 14px rgba(232, 223, 213, 0.08);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .post-channel {
+        padding: 1.25rem 0.75rem;
+        gap: 1.25rem;
+    }
+
+    .admin-feed {
+        padding: 1.25rem 0.75rem;
+        gap: 1.25rem;
+    }
+}

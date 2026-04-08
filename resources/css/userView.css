@@ -1,0 +1,147 @@
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — Profile View
+ * ══════════════════════════════════════════════
+ */
+
+/* ── Profile Header Card ── */
+.user-profile-head {
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 1.5rem;
+    row-gap: 0.3rem;
+    align-items: center;
+    background: rgba(17, 13, 26, 0.7);
+    border: 1px solid rgba(154, 143, 133, 0.12);
+    border-radius: 0.85rem;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-profile-head:hover {
+    border-color: rgba(154, 143, 133, 0.25);
+    box-shadow:
+        0 0 20px rgba(232, 223, 213, 0.12),
+        0 0 40px rgba(154, 143, 133, 0.06);
+}
+
+.user-profile-head img {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    grid-row: 1 / 3;
+    align-self: center;
+}
+
+.user-profile-head h1 {
+    font-family: var(--font-post-title);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--jjk-text);
+    margin: 0;
+    letter-spacing: 0.02em;
+    align-self: end;
+}
+
+.user-profile-head p {
+    font-family: var(--font-post-body);
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--jjk-text-dim);
+    margin: 0;
+    line-height: 1.5;
+    align-self: start;
+    /* Reset any inherited textarea styles */
+    width: auto;
+    min-height: auto;
+    padding: 0;
+    background-color: transparent !important;
+    border: none;
+    border-radius: 0;
+    resize: none;
+}
+
+/* ── Add Friend Button ── */
+.user-profile-head form {
+    display: contents;
+}
+
+.btn-add-friend {
+    grid-column: 2;
+    justify-self: end;
+    align-self: center;
+    padding: 0.5rem 1.25rem;
+    font-family: var(--font-post-title);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--jjk-text);
+    background: rgba(154, 143, 133, 0.12);
+    border: 1px solid rgba(154, 143, 133, 0.25);
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-add-friend:hover {
+    background: rgba(154, 143, 133, 0.22);
+    border-color: rgba(232, 223, 213, 0.35);
+    box-shadow: 0 0 14px rgba(232, 223, 213, 0.1);
+}
+
+.btn-already-friend {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ── Section Title ── */
+#user-post {
+    max-width: 900px;
+    margin: 2rem auto 1rem;
+    padding: 0 0.5rem;
+    font-family: var(--font-post-title);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--jjk-text);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* ── Posts Grid ── */
+.user-profile-post {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding: 0 0 2.5rem;
+}
+
+.user-view-post { width: 100%; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .user-profile-head {
+        margin: 1.25rem 0.75rem 0;
+        padding: 1.25rem 1rem;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        row-gap: 0.5rem;
+    }
+
+    .user-profile-head img { grid-row: auto; }
+
+    #user-post { margin: 1.5rem 0.75rem 0.75rem; }
+
+    .user-profile-post {
+        grid-template-columns: 1fr;
+        padding: 0 0.75rem 1.25rem;
+    }
+}

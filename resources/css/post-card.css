@@ -1,0 +1,267 @@
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — Post Card Component
+ * ══════════════════════════════════════════════
+ */
+
+/* ── Carte post ── */
+.post-container {
+    width: 100%;
+    position: relative;
+    background: rgba(17, 13, 26, 0.7);
+    border: 1px solid rgba(154, 143, 133, 0.12);
+    border-radius: 0.85rem;
+    overflow: visible;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    transition: all 0.3s ease;
+}
+
+.post-container:hover {
+    background: rgba(154, 143, 133, 0.08);
+    border-color: var(--jjk-text-dim);
+    box-shadow:
+        0 0 20px rgba(232, 223, 213, 0.12),
+        0 0 40px rgba(154, 143, 133, 0.06);
+}
+
+/* ── Header : pp + pseudo + date ── */
+.post-container .post-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.1rem;
+}
+
+.post-container .post-header a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.post-container .post-header img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.post-container .user-name {
+    font-family: var(--font-post-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--jjk-text);
+    margin: 0;
+    letter-spacing: 0.01em;
+    transition: color 0.3s ease;
+}
+
+.post-container .post-header a:hover .user-name {
+    color: var(--jjk-text-dim);
+}
+
+.post-container .post-publication {
+    font-family: var(--font-post-body);
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--jjk-text-dim);
+    margin: 0;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* ── Titre ── */
+.post-container .post-title-item {
+    margin: 0 1.1rem;
+    padding: 0.6rem 0.9rem;
+    background: rgba(154, 143, 133, 0.06);
+    border: 1px solid rgba(154, 143, 133, 0.1);
+    border-radius: 0.5rem;
+}
+
+.post-container .post-title {
+    font-family: var(--font-post-title);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--jjk-text);
+    margin: 0;
+}
+
+/* ── Contenu ── */
+.post-container .post-content {
+    margin: 0.6rem 1.1rem;
+    padding: 0.75rem 0.9rem;
+    background: rgba(154, 143, 133, 0.08);
+    border: 1px solid rgba(154, 143, 133, 0.1);
+    border-radius: 0.5rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.post-container .post-content-item {
+    font-family: var(--font-post-body);
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--jjk-text);
+    margin: 0;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    opacity: 0.85;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* ── Tags (below actions) ── */
+.post-container .post-tags-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 1.1rem 1rem;
+    padding: 0;
+}
+
+.post-container .post-tags {
+    font-family: var(--font-post-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 9999px;
+    padding: 0.2rem 0.7rem;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+/* ── JJK Color Rotation ── */
+.post-container .post-tags:nth-child(8n+1) {
+    color: var(--jjk-crimson);
+    border: 1px solid rgba(196, 30, 58, 0.3);
+    background: rgba(196, 30, 58, 0.08);
+}
+.post-container .post-tags:nth-child(8n+1):hover {
+    background: rgba(196, 30, 58, 0.18);
+    border-color: var(--jjk-crimson);
+    box-shadow: 0 0 12px rgba(196, 30, 58, 0.2);
+}
+
+.post-container .post-tags:nth-child(8n+2) {
+    color: var(--jjk-energy);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: rgba(168, 85, 247, 0.08);
+}
+.post-container .post-tags:nth-child(8n+2):hover {
+    background: rgba(168, 85, 247, 0.18);
+    border-color: var(--jjk-energy);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.2);
+}
+
+.post-container .post-tags:nth-child(8n+3) {
+    color: var(--jjk-sukuna);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+    background: rgba(230, 57, 70, 0.08);
+}
+.post-container .post-tags:nth-child(8n+3):hover {
+    background: rgba(230, 57, 70, 0.18);
+    border-color: var(--jjk-sukuna);
+    box-shadow: 0 0 12px rgba(230, 57, 70, 0.2);
+}
+
+.post-container .post-tags:nth-child(8n+4) {
+    color: var(--jjk-violet);
+    border: 1px solid rgba(123, 45, 142, 0.3);
+    background: rgba(123, 45, 142, 0.08);
+}
+.post-container .post-tags:nth-child(8n+4):hover {
+    background: rgba(123, 45, 142, 0.18);
+    border-color: var(--jjk-violet);
+    box-shadow: 0 0 12px rgba(123, 45, 142, 0.2);
+}
+
+.post-container .post-tags:nth-child(8n+5) {
+    color: var(--jjk-text);
+    border: 1px solid rgba(154, 143, 133, 0.3);
+    background: rgba(154, 143, 133, 0.08);
+}
+.post-container .post-tags:nth-child(8n+5):hover {
+    background: rgba(154, 143, 133, 0.18);
+    border-color: var(--jjk-text-dim);
+    box-shadow: 0 0 12px rgba(232, 223, 213, 0.15);
+}
+
+.post-container .post-tags:nth-child(8n+6) {
+    color: #e07a5f;
+    border: 1px solid rgba(224, 122, 95, 0.3);
+    background: rgba(224, 122, 95, 0.08);
+}
+.post-container .post-tags:nth-child(8n+6):hover {
+    background: rgba(224, 122, 95, 0.18);
+    border-color: #e07a5f;
+    box-shadow: 0 0 12px rgba(224, 122, 95, 0.2);
+}
+
+.post-container .post-tags:nth-child(8n+7) {
+    color: var(--jjk-cursed);
+    border: 1px solid rgba(107, 24, 57, 0.3);
+    background: rgba(107, 24, 57, 0.08);
+}
+.post-container .post-tags:nth-child(8n+7):hover {
+    background: rgba(107, 24, 57, 0.18);
+    border-color: var(--jjk-cursed);
+    box-shadow: 0 0 12px rgba(107, 24, 57, 0.2);
+}
+
+.post-container .post-tags:nth-child(8n+8) {
+    color: var(--jjk-blood);
+    border: 1px solid rgba(139, 26, 26, 0.3);
+    background: rgba(139, 26, 26, 0.08);
+}
+.post-container .post-tags:nth-child(8n+8):hover {
+    background: rgba(139, 26, 26, 0.18);
+    border-color: var(--jjk-blood);
+    box-shadow: 0 0 12px rgba(139, 26, 26, 0.2);
+}
+
+/* ── Actions wrapper ── */
+.post-container .post-like-unlike-comment {
+    margin: 0.5rem 1.1rem 0.5rem;
+}
+
+.post-container .post-like-unlike-comment .post-actions {
+    padding: 0.7rem 0.9rem;
+    background: rgba(154, 143, 133, 0.04);
+    border: 1px solid rgba(154, 143, 133, 0.08);
+    border-radius: 0.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .post-container .post-header {
+        padding: 0.75rem 0.9rem;
+    }
+
+    .post-container .post-title-item {
+        margin: 0 0.9rem;
+    }
+
+    .post-container .post-content {
+        margin: 0.5rem 0.9rem;
+    }
+
+    .post-container .post-tags-item {
+        margin: 0 0.9rem 0.85rem;
+    }
+
+    .post-container .post-like-unlike-comment {
+        margin: 0.4rem 0.9rem;
+    }
+
+    .post-container .post-like-unlike-comment .post-actions {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+}

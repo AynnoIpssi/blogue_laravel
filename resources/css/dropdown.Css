@@ -1,0 +1,52 @@
+/*
+ * ══════════════════════════════════════════════
+ *   JUJUTSU KAISEN — Dropdown Component
+ * ══════════════════════════════════════════════
+ */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    z-index: 50;
+    margin-top: 0.5rem;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    ring: none !important;
+    border-radius: 0 !important;
+}
+
+/* ── Alignment ── */
+.dropdown-menu.dropdown-right { right: 0; }
+.dropdown-menu.dropdown-left  { left: 0; }
+
+/* ── Content ── */
+.dropdown-content {
+    min-width: 12rem;
+    background: var(--jjk-abyss);
+    border: 1px solid rgba(168, 85, 247, 0.15);
+    border-radius: 0.75rem;
+    padding: 0.5rem;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(168, 85, 247, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* ── Alpine transitions ── */
+.transition { transition-property: all; }
+.ease-out   { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+.ease-in    { transition-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+.duration-200 { transition-duration: 200ms; }
+.duration-75  { transition-duration: 75ms; }
+.opacity-0    { opacity: 0; }
+.opacity-100  { opacity: 1; }
+.scale-95     { transform: scale(0.95); }
+.scale-100    { transform: scale(1); }
